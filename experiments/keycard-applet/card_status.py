@@ -8,6 +8,7 @@ Usage:
 
 import sys
 from keycard.keycard import KeyCard
+from keycard.pairing import Pairing
 
 
 def main():
@@ -22,7 +23,8 @@ def main():
     info = card.select()
     print(f"applet {info.version_major}.{info.version_minor}")
 
-    card.open_secure_channel(index, key)
+    card.pairing = Pairing(index, key)
+    card.open_secure_channel()
     print("secure channel open")
 
     print(card.status)
